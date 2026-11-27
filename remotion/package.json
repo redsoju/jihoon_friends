@@ -1,0 +1,22 @@
+{
+  "name": "shorts-remotion",
+  "private": true,
+  "description": "자막·레이아웃·인서트를 합쳐 최종 세로 영상을 만드는 Remotion 프로젝트",
+  "scripts": {
+    "postinstall": "node scripts/fonts.mjs",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Short",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/fonts": "4.0.547",
+    "remotion": "4.0.547",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

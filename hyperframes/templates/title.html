@@ -1,0 +1,56 @@
+<!doctype html>
+<html
+  lang="ko"
+  data-composition-variables='[
+    {"id":"kicker","type":"string","label":"윗줄(작은 글씨)","default":"클로드 코드로"},
+    {"id":"headline","type":"string","label":"제목","default":"영상 편집 자동화"},
+    {"id":"sub","type":"string","label":"아랫줄","default":"설치부터 렌더까지 한 번에"},
+    {"id":"accent","type":"color","label":"강조색","default":"#8b7cff"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=922" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+      @font-face { font-family: "Pretendard"; font-weight: 800; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+      @font-face { font-family: "Pretendard"; font-weight: 900; src: url("assets/fonts/Pretendard-Black.woff2") format("woff2"); }
+      :root { --accent: #8b7cff; --ink: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 922px; overflow: hidden; background: #1c1b4d; }
+      #root {
+        position: relative; width: 100%; height: 100%;
+        font-family: "Pretendard", sans-serif; color: var(--ink);
+        background: radial-gradient(120% 90% at 30% 10%, #3d379a 0%, #23215f 45%, #15152f 100%);
+      }
+      #stack { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 0 70px; text-align: center; }
+      #kicker { font-size: 44px; font-weight: 800; color: var(--accent); padding: 10px 26px; border-radius: 999px; background: rgba(139,124,255,0.16); border: 2px solid rgba(139,124,255,0.5); }
+      #headline { font-size: 104px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.08; word-break: keep-all; transform-origin: 50% 50%; }
+      #underline { width: 0; height: 12px; border-radius: 6px; background: var(--accent); margin-top: -6px; }
+      #sub { font-size: 40px; font-weight: 500; color: rgba(255,255,255,0.78); word-break: keep-all; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="922">
+      <div id="stack" class="clip" data-start="0" data-duration="5" data-track-index="0">
+        <div id="kicker" data-var-text="kicker">클로드 코드로</div>
+        <div id="headline" data-var-text="headline">영상 편집 자동화</div>
+        <div id="underline"></div>
+        <div id="sub" data-var-text="sub">설치부터 렌더까지 한 번에</div>
+      </div>
+    </div>
+    <script>
+      const v = (window.__hyperframes && window.__hyperframes.getVariables()) || {};
+      if (v.accent) document.documentElement.style.setProperty("--accent", v.accent);
+      ["kicker", "sub"].forEach((id) => { if (v[id] === "") document.getElementById(id).remove(); });
+      const tl = gsap.timeline({ paused: true });
+      if (document.getElementById("kicker")) tl.fromTo("#kicker", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.05);
+      tl.fromTo("#headline", { scale: 1.25, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power4.out" }, 0.2);
+      tl.to("#underline", { width: 360, duration: 0.5, ease: "power3.inOut" }, 0.6);
+      if (document.getElementById("sub")) tl.fromTo("#sub", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.85);
+      tl.to("#headline", { scale: 1.04, duration: 3.5, ease: "none" }, 1.0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

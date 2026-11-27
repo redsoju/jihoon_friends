@@ -1,0 +1,18 @@
+# 작업 산출물 (용량이 커서 커밋하지 않음)
+input/*
+!input/.gitkeep
+work/
+output/
+references/
+node_modules/
+work/*/public/
+remotion/out/
+hyperframes/assets/vendor/
+hyperframes/.render/
+hyperframes/renders/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+remotion/public/fonts/
+hyperframes/assets/fonts/

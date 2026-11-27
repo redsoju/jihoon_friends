@@ -1,0 +1,64 @@
+<!doctype html>
+<html
+  lang="ko"
+  data-composition-variables='[
+    {"id":"window","type":"string","label":"창 제목","default":"새 세션"},
+    {"id":"text","type":"string","label":"입력되는 문장","default":"아래 도구들을 내 컴퓨터에 설치하고, 각각 제대로 작동하는지 확인해줘."},
+    {"id":"footer","type":"string","label":"아래 작은 글씨","default":"Claude Code · 로컬 · AI 영상 편집"},
+    {"id":"accent","type":"color","label":"강조색","default":"#8b7cff"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=922" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+      @font-face { font-family: "Pretendard"; font-weight: 800; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+      @font-face { font-family: "Pretendard"; font-weight: 900; src: url("assets/fonts/Pretendard-Black.woff2") format("woff2"); }
+      :root { --accent: #8b7cff; --ink: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 922px; overflow: hidden; background: #1c1b4d; }
+      #root {
+        position: relative; width: 100%; height: 100%;
+        font-family: "Pretendard", sans-serif; color: var(--ink);
+        background: radial-gradient(120% 90% at 30% 10%, #3d379a 0%, #23215f 45%, #15152f 100%);
+      }
+      #win { position: absolute; top: 14%; left: 8%; width: 84%; height: 70%; border-radius: 30px; background: rgba(28,27,70,0.92); border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 30px 80px rgba(0,0,0,0.5); overflow: hidden; }
+      #bar { height: 74px; display: flex; align-items: center; gap: 12px; padding: 0 30px; background: rgba(255,255,255,0.05); }
+      .dot { width: 18px; height: 18px; border-radius: 50%; }
+      #wname { margin-left: 18px; font-size: 28px; font-weight: 800; color: rgba(255,255,255,0.65); }
+      #input { position: absolute; top: 110px; left: 34px; right: 34px; bottom: 120px; border-radius: 22px; border: 2px solid rgba(139,124,255,0.55); padding: 34px; }
+      #typed { font-size: 46px; font-weight: 500; line-height: 1.45; color: #fff; word-break: keep-all; white-space: pre-wrap; }
+      #caret { display: inline-block; width: 4px; height: 50px; margin-left: 4px; vertical-align: -8px; background: var(--accent); }
+      #foot { position: absolute; left: 40px; bottom: 40px; font-size: 26px; color: rgba(255,255,255,0.4); }
+      #send { position: absolute; right: 40px; bottom: 26px; width: 74px; height: 74px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 900; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="922">
+      <div id="win" class="clip" data-start="0" data-duration="5" data-track-index="0">
+        <div id="bar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div><div id="wname" data-var-text="window">새 세션</div></div>
+        <div id="input"><span id="typed"></span><span id="caret"></span></div>
+        <div id="foot" data-var-text="footer">Claude Code · 로컬 · AI 영상 편집</div>
+        <div id="send">↑</div>
+      </div>
+    </div>
+    <script>
+      const v = (window.__hyperframes && window.__hyperframes.getVariables()) || {};
+      if (v.accent) document.documentElement.style.setProperty("--accent", v.accent);
+      const full = String(v.text ?? "아래 도구들을 내 컴퓨터에 설치하고, 각각 제대로 작동하는지 확인해줘.");
+      const typed = document.getElementById("typed");
+      const dur = Number(document.getElementById("root").dataset.duration) || 5;
+      const state = { n: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#win", { y: 60, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" }, 0);
+      tl.to(state, {
+        n: full.length, duration: Math.min(dur - 1.4, Math.max(1.2, full.length * 0.045)), ease: "none",
+        onUpdate: () => { typed.textContent = full.slice(0, Math.round(state.n)); },
+      }, 0.45);
+      tl.fromTo("#send", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out" }, dur - 0.8);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

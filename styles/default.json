@@ -1,0 +1,41 @@
+{
+  "name": "default",
+  "description": "광고 영상 스타일: 남보라 패널 + 아래 화자, 굵은 기울임 흰 자막, 강조어는 금색 그라디언트",
+  "layout": "dynamic",
+  "panel": {
+    "height": 0.48,
+    "background": ["#3a3590", "#16163a"]
+  },
+  "speaker": {
+    "fullZoom": 1.0,
+    "splitFocusY": 0.3
+  },
+  "hook": {
+    "fontSize": 58,
+    "color": "#ffffff",
+    "background": "rgba(10,10,30,0.72)",
+    "y": 0.1
+  },
+  "caption": {
+    "fontFamily": "Pretendard",
+    "fontWeight": 900,
+    "fontSize": 96,
+    "color": "#ffffff",
+    "highlightColors": ["#ffe3a3", "#f2a93b"],
+    "activeWordColor": null,
+    "strokeColor": "#111111",
+    "strokeWidth": 0,
+    "shadow": "0 4px 0 rgba(0,0,0,0.35), 0 8px 24px rgba(0,0,0,0.6)",
+    "skewDeg": -8,
+    "letterSpacing": -0.03,
+    "maxWords": 3,
+    "maxChars": 12,
+    "splitY": 0.48,
+    "fullY": 0.66,
+    "animation": "pop",
+    "background": null
+  },
+  "audio": {
+    "lufs": -14
+  }
+}

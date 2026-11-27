@@ -1,0 +1,101 @@
+<!doctype html>
+<html
+  lang="ko"
+  data-composition-variables='[
+    {"id":"title","type":"string","label":"제목","default":"영상 편집 도구"},
+    {"id":"badge","type":"string","label":"배지(숫자)","default":"5"},
+    {"id":"items","type":"string","label":"항목 (| 로 구분, 최대 6개)","default":"Remotion|HyperFrames|FFmpeg|Whisper|yt-dlp"},
+    {"id":"accent","type":"color","label":"강조색","default":"#8b7cff"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=922" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+      @font-face { font-family: "Pretendard"; font-weight: 800; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+      @font-face { font-family: "Pretendard"; font-weight: 900; src: url("assets/fonts/Pretendard-Black.woff2") format("woff2"); }
+      :root { --accent: #8b7cff; --ink: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 922px; overflow: hidden; background: #1c1b4d; }
+      #root {
+        position: relative; width: 100%; height: 100%;
+        font-family: "Pretendard", sans-serif; color: var(--ink);
+        background: radial-gradient(120% 90% at 30% 10%, #3d379a 0%, #23215f 45%, #15152f 100%);
+      }
+      #head { position: absolute; top: 9%; left: 0; width: 100%; display: flex; justify-content: center; }
+      .head-row { display: flex; align-items: center; gap: 28px; }
+      #title { font-size: 76px; font-weight: 900; letter-spacing: -0.03em; }
+      #badge {
+        min-width: 92px; height: 92px; padding: 0 18px; border-radius: 22px;
+        background: var(--accent); display: flex; align-items: center; justify-content: center;
+        font-size: 64px; font-weight: 900; box-shadow: 0 10px 30px rgba(139, 124, 255, 0.45);
+      }
+      #grid {
+        position: absolute; top: 34%; left: 3%; width: 94%;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 22px;
+      }
+      .card {
+        width: 172px; height: 250px; border-radius: 26px;
+        background: linear-gradient(180deg, #24234f, #1a1a3a);
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 10px 26px;
+      }
+      .num { align-self: flex-start; padding-left: 8px; font-size: 24px; font-weight: 500; color: rgba(255,255,255,0.55); font-family: monospace; }
+      .icon {
+        width: 92px; height: 92px; border-radius: 22px; background: rgba(139, 124, 255, 0.18);
+        border: 2px solid rgba(139, 124, 255, 0.55); display: flex; align-items: center; justify-content: center;
+        font-size: 46px; font-weight: 900; color: var(--accent);
+      }
+      .name { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; text-align: center; word-break: keep-all; line-height: 1.1; }
+      .name.small { font-size: 24px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="922">
+      <div id="head" class="clip" data-start="0" data-duration="6" data-track-index="0">
+        <div class="head-row">
+          <div id="title" data-var-text="title">영상 편집 도구</div>
+          <div id="badge" data-var-text="badge">5</div>
+        </div>
+      </div>
+      <div id="grid" class="clip" data-start="0" data-duration="6" data-track-index="1">
+        <div class="card" id="c1"><div class="num">01</div><div class="icon"></div><div class="name"></div></div>
+        <div class="card" id="c2"><div class="num">02</div><div class="icon"></div><div class="name"></div></div>
+        <div class="card" id="c3"><div class="num">03</div><div class="icon"></div><div class="name"></div></div>
+        <div class="card" id="c4"><div class="num">04</div><div class="icon"></div><div class="name"></div></div>
+        <div class="card" id="c5"><div class="num">05</div><div class="icon"></div><div class="name"></div></div>
+        <div class="card" id="c6"><div class="num">06</div><div class="icon"></div><div class="name"></div></div>
+      </div>
+    </div>
+    <script>
+      const v = (window.__hyperframes && window.__hyperframes.getVariables()) || {};
+      const items = String(v.items || "Remotion|HyperFrames|FFmpeg|Whisper|yt-dlp")
+        .split("|").map((s) => s.trim()).filter(Boolean).slice(0, 6);
+      if (v.accent) document.documentElement.style.setProperty("--accent", v.accent);
+      const cards = [...document.querySelectorAll(".card")];
+      // 4개·6개는 2줄로 고르게 (2+2, 3+3)
+      if (items.length === 4 || items.length === 6) cards.forEach((c) => (c.style.width = "250px"));
+      cards.forEach((card, i) => {
+        if (i >= items.length) { card.remove(); return; }
+        const name = items[i];
+        card.querySelector(".name").textContent = name;
+        if (name.length > 10) card.querySelector(".name").classList.add("small");
+        card.querySelector(".icon").textContent = name.replace(/[^A-Za-z0-9가-힣]/g, "").slice(0, 1).toUpperCase();
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".head-row", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.fromTo("#badge", { scale: 0.3, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, 0.25);
+      document.querySelectorAll(".card").forEach((card, i) => {
+        tl.fromTo(card, { y: 80, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.45 + i * 0.12);
+        tl.fromTo(card.querySelector(".icon"), { scale: 0.4 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.55 + i * 0.12);
+      });
+      // 끝까지 살짝 떠다니는 움직임
+      tl.to("#grid .card", { y: -6, duration: 1.2, ease: "sine.inOut", stagger: 0.1, yoyo: true, repeat: 3 }, 1.4);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

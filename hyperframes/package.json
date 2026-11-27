@@ -1,0 +1,15 @@
+{
+  "name": "shorts-hyperframes",
+  "private": true,
+  "type": "module",
+  "description": "위 패널에 들어갈 모션 그래픽 카드(HTML → MP4)",
+  "scripts": {
+    "postinstall": "node scripts/vendor.mjs",
+    "preview": "hyperframes preview",
+    "check": "hyperframes check"
+  },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.9.102"
+  }
+}
