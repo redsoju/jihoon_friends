@@ -40,11 +40,23 @@ def _faster_whisper(audio: Path, model_name: str, language: str | None, prompt: 
         import ctranslate2
 
         if ctranslate2.get_cuda_device_count() > 0:
-            device, compute = "cuda", "float16"
+            # CUDA 가 잡혀도 float16 을 못 하는 GPU 가 있다 → 지원되는 형식만 쓴다
+            supported = ctranslate2.get_supported_compute_types("cuda")
+            for c in ("float16", "int8_float16", "int8"):
+                if c in supported:
+                    device, compute = "cuda", c
+                    break
     except Exception:
         pass
     log(f"faster-whisper 모델 로드: {model_name} ({device}/{compute}) — 처음엔 모델 다운로드로 시간이 걸립니다")
-    model = WhisperModel(model_name, device=device, compute_type=compute)
+    try:
+        model = WhisperModel(model_name, device=device, compute_type=compute)
+    except (ValueError, RuntimeError) as e:
+        if device == "cpu":
+            raise
+        log(f"GPU 로드 실패 ({e}) → CPU(int8)로 다시 시도")
+        device, compute = "cpu", "int8"
+        model = WhisperModel(model_name, device=device, compute_type=compute)
     segments, info = model.transcribe(
         str(audio),
         language=language,
