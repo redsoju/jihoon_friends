@@ -85,7 +85,8 @@ def full(model: str) -> None:
     record("FFmpeg 작동", code == 0 and vid.exists(), "테스트 영상 인코딩" if code == 0 else out[-200:])
 
     # 2) yt-dlp: 다운로드 없이 URL 해석만
-    code, out = sh([sys.executable, "-m", "yt_dlp", "--simulate", "--no-playlist", "--print", "title",
+    js = ["--js-runtimes", "node"] if shutil.which("node") else []
+    code, out = sh([sys.executable, "-m", "yt_dlp", *js, "--simulate", "--no-playlist", "--print", "title",
                     "https://www.youtube.com/watch?v=jNQXAC9IVRw"], timeout=120)
     record("yt-dlp 작동", code == 0, f"유튜브 접근 OK ({out.splitlines()[-1][:40]})" if code == 0 else out[-200:])
 

@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { groupWords, markHighlights } from "./captions";
+import { groupWords, markHighlights } from "./captionUtils";
 import type { CaptionStyle, Word } from "./types";
 
 type Props = {

@@ -1,2 +1,4 @@
 yt-dlp>=2025.1.1
 faster-whisper>=1.1.0
+# PyAV 19 은 faster-whisper 오디오 읽기와 맞지 않아 Windows 에서 실패한다 (18.1.1 정상)
+av>=11,<19

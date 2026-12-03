@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 from pathlib import Path
 
 from common import ROOT, log, run, which_or_die
@@ -20,12 +21,15 @@ def slugify(text: str) -> str:
 def download(url: str, out_dir: Path, name: str | None = None) -> Path:
     which_or_die("yt-dlp", "`pip install -r pipeline/requirements.txt` 로 설치하세요.")
     out_dir.mkdir(parents=True, exist_ok=True)
+    # 유튜브 추출에 JS 런타임이 필요하다 (기본은 deno 만 찾음). Remotion 용 Node.js 를 쓰게 한다.
+    js = ["--js-runtimes", "node"] if shutil.which("node") else []
     if name is None:
-        title = run(["yt-dlp", "--no-playlist", "--print", "title", url], capture=True).stdout.strip()
+        title = run(["yt-dlp", *js, "--no-playlist", "--print", "title", url], capture=True).stdout.strip()
         name = slugify(title.splitlines()[0] if title else "video")
     target = out_dir / f"{name}.mp4"
     run([
         "yt-dlp",
+        *js,
         "--no-playlist",
         # 1080p 이하 mp4 우선, 없으면 최선 포맷을 mp4 로 합친다
         "-f", "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/bv*[height<=1920]+ba/b",
