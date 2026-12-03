@@ -37,7 +37,7 @@ say "HyperFrames 설치 (hyperframes/)"
 
 if [[ "${1:-}" == "--with-model" ]]; then
   say "Whisper 모델 미리 받기 (large-v3-turbo, 시간이 좀 걸립니다)"
-  .venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('large-v3-turbo', device='cpu', compute_type='int8')"
+  HF_HUB_DISABLE_XET=1 .venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('large-v3-turbo', device='cpu', compute_type='int8')"
 fi
 
 say "작동 확인"

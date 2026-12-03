@@ -54,6 +54,7 @@ Push-Location hyperframes; npm install --no-fund --no-audit; npx hyperframes bro
 
 if ($WithModel) {
   Say "Whisper 모델 미리 받기 (large-v3-turbo)"
+  $env:HF_HUB_DISABLE_XET = "1"
   .\.venv\Scripts\python -c "from faster_whisper import WhisperModel; WhisperModel('large-v3-turbo', device='cpu', compute_type='int8')"
 }
 

@@ -17,6 +17,10 @@ HYPERFRAMES = ROOT / "hyperframes"
 
 IS_WINDOWS = os.name == "nt"
 
+# Hugging Face 의 새 다운로드 방식(Xet)은 일부 PC 에서 Whisper 모델 받기가 0바이트에서 멈춘다.
+# 예전 방식(일반 HTTP)으로 받게 한다. 사용자가 직접 값을 정했으면 그대로 둔다.
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+
 # Windows 콘솔(cp949)에서도 한글·이모지 출력이 깨지지 않게
 for _stream in (sys.stdout, sys.stderr):
     try:
